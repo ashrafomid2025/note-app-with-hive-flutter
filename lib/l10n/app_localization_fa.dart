@@ -10,4 +10,16 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get homepage => 'سلام به خانه خوش آمدید';
+
+  @override
+  String get createNoteAppbar => 'یادداشت جدید';
+
+  @override
+  String get createNoteTitle => 'عنوان';
+
+  @override
+  String get createNoteContent => 'محتوا';
+
+  @override
+  String get createNoteButton => 'ذخیره';
 }

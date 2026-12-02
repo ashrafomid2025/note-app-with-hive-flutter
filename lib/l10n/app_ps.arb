@@ -1,4 +1,8 @@
 {
   "@@locale": "ps",
-  "homepage": "سلام دا د کور صفحه دی"
+  "homepage": "سلام دا د کور صفحه دی",
+  "createNoteAppbar": "نوی یادښت جوړ کړئ",
+  "createNoteTitle": "سرلیک",
+  "createNoteContent": "منځپانګه",
+  "craeteNoteButton": "ذخیره"
 }

@@ -105,6 +105,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hi welcome home'**
   String get homepage;
+
+  /// No description provided for @createNoteAppbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Create New Note'**
+  String get createNoteAppbar;
+
+  /// No description provided for @createNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get createNoteTitle;
+
+  /// No description provided for @createNoteContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get createNoteContent;
+
+  /// No description provided for @createNoteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get createNoteButton;
 }
 
 class _AppLocalizationsDelegate
