@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:note_app_with_hive/l10n/app_localization.dart';
+import 'package:note_app_with_hive/models/note.dart';
+import 'package:note_app_with_hive/pages/create_note_page.dart';
 
 class HomePage extends StatefulWidget {
   @override
@@ -26,7 +28,13 @@ class _HomePageState extends State<HomePage> {
               MaterialButton(
                 onPressed: () {
                   final box = Hive.box("test");
-                  box.put("name", "Layla Ahmadi");
+                  box.add(
+                    Note(
+                      title: "Go Shopping",
+                      Content: "Buying something to eat",
+                      completed: false,
+                    ),
+                  );
                   box.put("age", 23);
                 },
                 color: Colors.blueAccent,
@@ -53,6 +61,15 @@ class _HomePageState extends State<HomePage> {
             ],
           ),
         ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => CreateNotePage()),
+          );
+        },
+        child: Icon(Icons.note_add),
       ),
     );
   }

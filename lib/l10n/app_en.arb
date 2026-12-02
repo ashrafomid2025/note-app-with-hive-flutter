@@ -1,4 +1,8 @@
 {
   "@@locale": "en",
-  "homepage": "Hi welcome home"
+  "homepage": "Hi welcome home",
+  "createNoteAppbar": "Create New Note",
+  "createNoteTitle": "Title",
+  "createNoteContent": "Content",
+  "createNoteButton": "Save"
 }

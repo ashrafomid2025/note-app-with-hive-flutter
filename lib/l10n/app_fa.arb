@@ -1,4 +1,8 @@
 {
   "@@locale": "fa",
-  "homepage": "سلام به خانه خوش آمدید"
+  "homepage": "سلام به خانه خوش آمدید",
+  "createNoteAppbar": "یادداشت جدید",
+  "createNoteTitle": "عنوان",
+  "createNoteContent": "محتوا",
+  "createNoteButton": "ذخیره"
 }
