@@ -14,7 +14,7 @@ class _CreateNotePageState extends State<CreateNotePage> {
   TextEditingController content = TextEditingController();
   void handleSave() {
     if (_formKey.currentState!.validate()) {
-      final box = Hive.box("notes");
+      final box = Hive.box<Note>("notes");
       box.add(Note(title: title.text, Content: content.text, completed: false));
       ScaffoldMessenger.of(
         context,
