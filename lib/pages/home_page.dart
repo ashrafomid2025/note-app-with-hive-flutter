@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:note_app_with_hive/l10n/app_localization.dart';
 import 'package:note_app_with_hive/models/note.dart';
@@ -30,29 +31,69 @@ class _HomePageState extends State<HomePage> {
         foregroundColor: Colors.white,
         backgroundColor: Colors.deepPurple,
       ),
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l10n.homepageTitle),
-          SizedBox(height: 8),
-          Text(l10n.homepageDescription),
-          SizedBox(height: 8),
-          Expanded(
-            child: GridView.builder(
-              itemCount: allNotes.length,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 5,
-                mainAxisSpacing: 5,
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.homepageTitle),
+            SizedBox(height: 8),
+            Text(l10n.homepageDescription),
+            SizedBox(height: 8),
+            Expanded(
+              child: GridView.builder(
+                itemCount: allNotes.length,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  mainAxisExtent: 120,
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 5,
+                ),
+                itemBuilder: ((context, index) {
+                  final currentNote = allNotes[index];
+                  return Container(
+                    width: double.infinity,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(blurRadius: 12, color: Colors.grey.shade50),
+                      ],
+                      border: Border.all(
+                        color: currentNote.completed
+                            ? Colors.green.shade500
+                            : Colors.red.shade500,
+                        width: 2,
+                      ),
+                      color: Theme.of(context).colorScheme.secondary,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            currentNote.title,
+                            style: GoogleFonts.inter(
+                              fontSize: 22,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          SizedBox(height: 8),
+                          Text(
+                            currentNote.Content,
+                            style: TextStyle(overflow: TextOverflow.ellipsis),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }),
               ),
-              itemBuilder: ((context, index) {
-                final currentNote = allNotes[index];
-                return Card(child: Column(children: [Text(currentNote.title)]));
-              }),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
