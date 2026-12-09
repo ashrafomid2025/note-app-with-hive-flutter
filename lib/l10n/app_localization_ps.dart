@@ -9,7 +9,13 @@ class AppLocalizationsPs extends AppLocalizations {
   AppLocalizationsPs([String locale = 'ps']) : super(locale);
 
   @override
-  String get homepage => 'سلام دا د کور صفحه دی';
+  String get homepageAppBar => 'یادداشت';
+
+  @override
+  String get homepageTitle => 'نوت ها';
+
+  @override
+  String get homepageDescription => 'نوت ها به اساس اولویت بندی';
 
   @override
   String get createNoteAppbar => 'نوی یادښت جوړ کړئ';
