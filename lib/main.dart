@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:note_app_with_hive/l10n/app_localization.dart';
 import 'package:note_app_with_hive/models/note.dart';
@@ -36,6 +37,20 @@ class MyApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      builder: (context, child) {
+        final currentTheme = Theme.of(context);
+        final locale = AppLocalizations.localeOf(context);
+        final isEnglish = locale.languageCode == "en";
+        return Theme(
+          data: currentTheme.copyWith(
+            textTheme: isEnglish
+                ? GoogleFonts.inter()
+                : GoogleFonts.vazirmatn(),
+          ),
+
+          child: child!,
+        );
+      },
       debugShowCheckedModeBanner: false,
       home: HomePage(),
     );
