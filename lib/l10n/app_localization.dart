@@ -118,6 +118,42 @@ abstract class AppLocalizations {
   /// **'Notes based on their priority'**
   String get homepageDescription;
 
+  /// No description provided for @drawerHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get drawerHeader;
+
+  /// No description provided for @drawerHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get drawerHome;
+
+  /// No description provided for @drawerCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Note'**
+  String get drawerCreate;
+
+  /// No description provided for @drawerManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Note'**
+  String get drawerManage;
+
+  /// No description provided for @drawerTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get drawerTheme;
+
+  /// No description provided for @drawerLang.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get drawerLang;
+
   /// No description provided for @createNoteAppbar.
   ///
   /// In en, this message translates to:

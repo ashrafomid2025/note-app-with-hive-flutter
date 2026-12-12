@@ -31,6 +31,71 @@ class _HomePageState extends State<HomePage> {
         foregroundColor: Colors.white,
         backgroundColor: Colors.deepPurple,
       ),
+
+      drawer: Drawer(
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          children: [
+            DrawerHeader(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    l10n.drawerHeader,
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 8),
+            ListTile(
+              title: Text(l10n.drawerHome),
+              leading: Icon(Icons.home),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            SizedBox(height: 8),
+            ListTile(
+              title: Text(l10n.drawerCreate),
+              leading: Icon(Icons.note_add),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => CreateNotePage()),
+                );
+              },
+            ),
+            SizedBox(height: 8),
+            ListTile(
+              title: Text(l10n.drawerManage),
+              leading: Icon(Icons.manage_accounts_outlined),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            SizedBox(height: 8),
+            ListTile(
+              title: Text(l10n.drawerTheme),
+              leading: Icon(Icons.sunny),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            SizedBox(height: 8),
+
+            ListTile(
+              title: Text(l10n.drawerLang),
+              leading: Icon(Icons.language),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            SizedBox(height: 8),
+          ],
+        ),
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Column(

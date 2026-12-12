@@ -18,6 +18,24 @@ class AppLocalizationsFa extends AppLocalizations {
   String get homepageDescription => 'نوت ها به اساس اولویت بندی';
 
   @override
+  String get drawerHeader => 'یادداشت';
+
+  @override
+  String get drawerHome => 'خانه';
+
+  @override
+  String get drawerCreate => 'ایجاد یادداشت';
+
+  @override
+  String get drawerManage => 'مدیریت یادداشت';
+
+  @override
+  String get drawerTheme => 'زمینه';
+
+  @override
+  String get drawerLang => 'زبان';
+
+  @override
   String get createNoteAppbar => 'یادداشت جدید';
 
   @override

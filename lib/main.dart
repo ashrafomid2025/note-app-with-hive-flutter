@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:note_app_with_hive/l10n/app_localization.dart';
 import 'package:note_app_with_hive/models/note.dart';
@@ -13,7 +14,6 @@ void main() async {
 
   Hive.registerAdapter(NoteAdapter());
 
-  // Must await openBox BEFORE runApp() if you use Hive.box() synchronously later
   await Hive.openBox<Note>('notes');
 
   runApp(
@@ -36,6 +36,21 @@ class MyApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      builder: (context, child) {
+        final currentTheme = Theme.of(context);
+        final locale = AppLocalizations.of(context)!.localeName;
+
+        final isEnglish = locale == "en";
+
+        return Theme(
+          data: currentTheme.copyWith(
+            textTheme: isEnglish
+                ? GoogleFonts.interTextTheme(currentTheme.textTheme)
+                : GoogleFonts.vazirmatnTextTheme(currentTheme.textTheme),
+          ),
+          child: child!,
+        );
+      },
       debugShowCheckedModeBanner: false,
       home: HomePage(),
     );
