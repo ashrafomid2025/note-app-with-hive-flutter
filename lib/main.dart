@@ -14,7 +14,6 @@ void main() async {
 
   Hive.registerAdapter(NoteAdapter());
 
-  // Must await openBox BEFORE runApp() if you use Hive.box() synchronously later
   await Hive.openBox<Note>('notes');
 
   runApp(
@@ -39,15 +38,16 @@ class MyApp extends StatelessWidget {
       ],
       builder: (context, child) {
         final currentTheme = Theme.of(context);
-        final locale = AppLocalizations.localeOf(context);
-        final isEnglish = locale.languageCode == "en";
+        final locale = AppLocalizations.of(context)!.localeName;
+
+        final isEnglish = locale == "en";
+
         return Theme(
           data: currentTheme.copyWith(
             textTheme: isEnglish
-                ? GoogleFonts.inter()
-                : GoogleFonts.vazirmatn(),
+                ? GoogleFonts.interTextTheme(currentTheme.textTheme)
+                : GoogleFonts.vazirmatnTextTheme(currentTheme.textTheme),
           ),
-
           child: child!,
         );
       },

@@ -18,6 +18,24 @@ class AppLocalizationsPs extends AppLocalizations {
   String get homepageDescription => 'نوت ها به اساس اولویت بندی';
 
   @override
+  String get drawerHeader => 'Note';
+
+  @override
+  String get drawerHome => 'Home';
+
+  @override
+  String get drawerCreate => 'Create Note';
+
+  @override
+  String get drawerManage => 'Manage Note';
+
+  @override
+  String get drawerTheme => 'Theme';
+
+  @override
+  String get drawerLang => 'Language';
+
+  @override
   String get createNoteAppbar => 'نوی یادښت جوړ کړئ';
 
   @override

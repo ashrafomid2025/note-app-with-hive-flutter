@@ -18,6 +18,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homepageDescription => 'Notes based on their priority';
 
   @override
+  String get drawerHeader => 'Note';
+
+  @override
+  String get drawerHome => 'Home';
+
+  @override
+  String get drawerCreate => 'Create Note';
+
+  @override
+  String get drawerManage => 'Manage Note';
+
+  @override
+  String get drawerTheme => 'Theme';
+
+  @override
+  String get drawerLang => 'Language';
+
+  @override
   String get createNoteAppbar => 'Create New Note';
 
   @override
