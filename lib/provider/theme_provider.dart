@@ -13,18 +13,13 @@ class ThemeProvider extends ChangeNotifier {
   bool get isDark => _themeData == darkMode;
   // setter
 
-  set themeData(themedata) {
+  set themeData(ThemeData themedata) {
     _themeData = themedata;
     notifyListeners();
   }
 
-  void ToggleTheme() {
-    if (_themeData == lightMode) {
-      _themeData = darkMode;
-      notifyListeners();
-    } else {
-      _themeData = lightMode;
-      notifyListeners();
-    }
+  void ToggleTheme(String value) {
+    _themeData = value == "dark" ? darkMode : lightMode;
+    notifyListeners();
   }
 }
