@@ -4,6 +4,8 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:note_app_with_hive/l10n/app_localization.dart';
 import 'package:note_app_with_hive/models/note.dart';
 import 'package:note_app_with_hive/pages/create_note_page.dart';
+import 'package:note_app_with_hive/provider/theme_provider.dart';
+import 'package:provider/provider.dart';
 
 class HomePage extends StatefulWidget {
   @override
@@ -26,11 +28,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     dynamic l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.homepageAppBar),
-        foregroundColor: Colors.white,
-        backgroundColor: Colors.deepPurple,
-      ),
+      appBar: AppBar(title: Text(l10n.homepageAppBar)),
 
       drawer: Drawer(
         clipBehavior: Clip.antiAlias,
@@ -71,19 +69,24 @@ class _HomePageState extends State<HomePage> {
             ListTile(
               title: Text(l10n.drawerManage),
               leading: Icon(Icons.manage_accounts_outlined),
-              onTap: () {
-                Navigator.pop(context);
-              },
+              onTap: () {},
             ),
             SizedBox(height: 8),
-            ListTile(
-              title: Text(l10n.drawerTheme),
-              leading: Icon(Icons.sunny),
-              onTap: () {
-                Navigator.pop(context);
+
+            PopupMenuButton(
+              onSelected: (value) {
+                context.read<ThemeProvider>().ToggleTheme(value);
               },
+              itemBuilder: (context) => [
+                PopupMenuItem(value: "dark", child: Text("Dark")),
+
+                PopupMenuItem(value: "light", child: Text("Light")),
+              ],
+              child: ListTile(
+                leading: Icon(Icons.dark_mode_outlined),
+                title: Text(l10n.drawerTheme),
+              ),
             ),
-            SizedBox(height: 8),
 
             ListTile(
               title: Text(l10n.drawerLang),
@@ -102,7 +105,7 @@ class _HomePageState extends State<HomePage> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.homepageTitle),
+            Text(l10n.homepageTitle, style: TextStyle(fontSize: 28)),
             SizedBox(height: 8),
             Text(l10n.homepageDescription),
             SizedBox(height: 8),
@@ -116,39 +119,25 @@ class _HomePageState extends State<HomePage> {
                 ),
                 itemBuilder: ((context, index) {
                   final currentNote = allNotes[index];
-                  return Container(
-                    width: double.infinity,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      boxShadow: [
-                        BoxShadow(blurRadius: 12, color: Colors.grey.shade50),
-                      ],
-                      border: Border.all(
-                        color: currentNote.completed
-                            ? Colors.green.shade500
-                            : Colors.red.shade500,
-                        width: 2,
-                      ),
-                      color: Theme.of(context).colorScheme.secondary,
-                    ),
+                  return Card(
                     child: Padding(
-                      padding: const EdgeInsets.all(8.0),
+                      padding: EdgeInsets.all(8),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             currentNote.title,
-                            style: GoogleFonts.inter(
-                              fontSize: 22,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700,
+                            style: TextStyle(
+                              fontSize: 21,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
-                          SizedBox(height: 8),
                           Text(
                             currentNote.Content,
-                            style: TextStyle(overflow: TextOverflow.ellipsis),
+                            style: TextStyle(
+                              fontSize: 15,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                         ],
                       ),

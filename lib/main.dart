@@ -27,8 +27,11 @@ void main() async {
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final themeProvider = context.watch<ThemeProvider>();
     return MaterialApp(
+      theme: themeProvider.themeData,
       locale: Locale("fa"),
+
       supportedLocales: [Locale("en"), Locale("fa"), Locale("ps")],
       localizationsDelegates: [
         AppLocalizations.delegate,
@@ -39,7 +42,6 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         final currentTheme = Theme.of(context);
         final locale = AppLocalizations.of(context)!.localeName;
-
         final isEnglish = locale == "en";
 
         return Theme(
