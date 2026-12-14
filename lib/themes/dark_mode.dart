@@ -20,9 +20,7 @@ ThemeData darkMode = ThemeData(
     onSurface: Color(0xFFE2E8F0),
 
     outline: Color(0xFF475569),
-
     inversePrimary: Color(0xFF2563EB),
-
     error: Color(0xFFF87171),
   ),
 

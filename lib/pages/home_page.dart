@@ -8,6 +8,8 @@ import 'package:note_app_with_hive/provider/theme_provider.dart';
 import 'package:provider/provider.dart';
 
 class HomePage extends StatefulWidget {
+  final changeLang;
+  HomePage({required this.changeLang});
   @override
   State<StatefulWidget> createState() => _HomePageState();
 }
@@ -92,7 +94,47 @@ class _HomePageState extends State<HomePage> {
               title: Text(l10n.drawerLang),
               leading: Icon(Icons.language),
               onTap: () {
-                Navigator.pop(context);
+                showModalBottomSheet(
+                  context: context,
+                  builder: (context) {
+                    return Container(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 20,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            ListTile(
+                              title: Text('فارسی'),
+                              onTap: () {
+                                widget.changeLang("fa");
+                                Navigator.pop(context);
+                              },
+                            ),
+                            SizedBox(height: 10),
+                            ListTile(
+                              title: Text("English"),
+                              onTap: () {
+                                widget.changeLang("en");
+                                Navigator.pop(context);
+                              },
+                            ),
+                            SizedBox(height: 10),
+                            ListTile(
+                              title: Text("پشتو"),
+                              onTap: () {
+                                widget.changeLang("ps");
+                                Navigator.pop(context);
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                );
               },
             ),
             SizedBox(height: 8),
