@@ -11,9 +11,7 @@ import 'package:provider/provider.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
-
   Hive.registerAdapter(NoteAdapter());
-
   await Hive.openBox<Note>('notes');
 
   runApp(
@@ -24,21 +22,27 @@ void main() async {
   );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  Locale _locale = Locale("fa");
+  void changeLanguage(String locale) {
+    setState(() {
+      _locale = Locale(locale);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final themeProvider = context.watch<ThemeProvider>();
     return MaterialApp(
       theme: themeProvider.themeData,
-      locale: Locale("fa"),
-
-      supportedLocales: [Locale("en"), Locale("fa"), Locale("ps")],
-      localizationsDelegates: [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      locale: _locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       builder: (context, child) {
         final currentTheme = Theme.of(context);
         final locale = AppLocalizations.of(context)!.localeName;
@@ -54,7 +58,7 @@ class MyApp extends StatelessWidget {
         );
       },
       debugShowCheckedModeBanner: false,
-      home: HomePage(),
+      home: HomePage(changeLang: changeLanguage),
     );
   }
 }

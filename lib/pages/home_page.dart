@@ -8,6 +8,8 @@ import 'package:note_app_with_hive/provider/theme_provider.dart';
 import 'package:provider/provider.dart';
 
 class HomePage extends StatefulWidget {
+  final Function(String Locale) changeLang;
+  HomePage({required this.changeLang});
   @override
   State<StatefulWidget> createState() => _HomePageState();
 }
@@ -92,7 +94,54 @@ class _HomePageState extends State<HomePage> {
               title: Text(l10n.drawerLang),
               leading: Icon(Icons.language),
               onTap: () {
-                Navigator.pop(context);
+                showModalBottomSheet(
+                  context: context,
+                  builder: (context) {
+                    return Container(
+                      height: 300,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(7),
+                      ),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 20,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            ListTile(
+                              title: Text('فارسی'),
+                              leading: Text("Fa"),
+                              onTap: () {
+                                widget.changeLang("fa");
+                                Navigator.pop(context);
+                              },
+                            ),
+                            SizedBox(height: 10),
+                            ListTile(
+                              title: Text("English"),
+                              leading: Text("En"),
+                              onTap: () {
+                                widget.changeLang("en");
+                                Navigator.pop(context);
+                              },
+                            ),
+                            SizedBox(height: 10),
+                            ListTile(
+                              title: Text("پشتو"),
+                              leading: Text("Ps"),
+                              onTap: () {
+                                widget.changeLang("ps");
+                                Navigator.pop(context);
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                );
               },
             ),
             SizedBox(height: 8),
