@@ -28,20 +28,19 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  Locale _locale = Locale("fa");
+  void changeLanguage(String locale) {
+    setState(() {
+      _locale = Locale(locale);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final themeProvider = context.watch<ThemeProvider>();
-    Locale _locale = Locale("fa");
-    void changeLanguage(String locale) {
-      setState(() {
-        _locale = Locale(locale);
-      });
-    }
-
     return MaterialApp(
       theme: themeProvider.themeData,
       locale: _locale,
-
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       builder: (context, child) {
