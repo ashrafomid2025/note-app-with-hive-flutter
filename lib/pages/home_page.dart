@@ -8,7 +8,7 @@ import 'package:note_app_with_hive/provider/theme_provider.dart';
 import 'package:provider/provider.dart';
 
 class HomePage extends StatefulWidget {
-  final changeLang;
+  final Function(String Locale) changeLang;
   HomePage({required this.changeLang});
   @override
   State<StatefulWidget> createState() => _HomePageState();
