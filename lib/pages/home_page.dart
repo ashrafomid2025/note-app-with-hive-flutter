@@ -17,14 +17,8 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final box = Hive.box<Note>('notes');
 
-  late List<Note> allNotes;
-  @override
-  void initState() {
-    super.initState();
-    setState(() {
-      allNotes = box.values.toList();
-    });
-  }
+  // late List<Note> allNotes;
+  int itemsPerRow = 2;
 
   @override
   Widget build(BuildContext context) {
@@ -154,45 +148,73 @@ class _HomePageState extends State<HomePage> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.homepageTitle, style: TextStyle(fontSize: 28)),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(l10n.homepageTitle, style: TextStyle(fontSize: 28)),
+                PopupMenuButton(
+                  icon: Icon(Icons.more_vert),
+                  onSelected: (value) {
+                    setState(() {
+                      itemsPerRow = value;
+                    });
+                  },
+                  itemBuilder: (context) => [
+                    PopupMenuItem(value: 2, child: Text("Grid")),
+                    PopupMenuItem(value: 1, child: Text("List")),
+                  ],
+                ),
+              ],
+            ),
             SizedBox(height: 8),
             Text(l10n.homepageDescription),
             SizedBox(height: 8),
             Expanded(
-              child: GridView.builder(
-                itemCount: allNotes.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  mainAxisExtent: 120,
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 5,
-                ),
-                itemBuilder: ((context, index) {
-                  final currentNote = allNotes[index];
-                  return Card(
-                    child: Padding(
-                      padding: EdgeInsets.all(8),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            currentNote.title,
-                            style: TextStyle(
-                              fontSize: 21,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          Text(
-                            currentNote.Content,
-                            style: TextStyle(
-                              fontSize: 15,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                      ),
+              child: ValueListenableBuilder(
+                valueListenable: box.listenable(),
+                builder: (cotext, Box<Note> noteBox, _) {
+                  final allNotes = noteBox.values.toList();
+                  if (allNotes.isEmpty) {
+                    return Center(child: Text("No note exist"));
+                  }
+
+                  return GridView.builder(
+                    itemCount: allNotes.length,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      mainAxisExtent: 130,
+                      crossAxisCount: itemsPerRow,
+                      crossAxisSpacing: 3,
                     ),
+                    itemBuilder: ((context, index) {
+                      final currentNote = allNotes[index];
+                      return Card(
+                        child: Padding(
+                          padding: EdgeInsets.all(8),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                currentNote.title,
+                                style: TextStyle(
+                                  fontSize: 23,
+                                  fontWeight: FontWeight.bold,
+                                  fontStyle: FontStyle.italic,
+                                ),
+                              ),
+                              Text(
+                                currentNote.Content,
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }),
                   );
-                }),
+                },
               ),
             ),
           ],
