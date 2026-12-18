@@ -18,6 +18,7 @@ class _HomePageState extends State<HomePage> {
   final box = Hive.box<Note>('notes');
 
   // late List<Note> allNotes;
+
   int itemsPerRow = 2;
 
   @override
@@ -193,14 +194,66 @@ class _HomePageState extends State<HomePage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                currentNote.title,
-                                style: TextStyle(
-                                  fontSize: 23,
-                                  fontWeight: FontWeight.bold,
-                                  fontStyle: FontStyle.italic,
-                                ),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    currentNote.title,
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  PopupMenuButton(
+                                    icon: Icon(Icons.more_vert),
+                                    onSelected: (value) {
+                                      if (value == "delete") {
+                                        showDialog(
+                                          context: context,
+                                          builder: ((context) {
+                                            return AlertDialog(
+                                              title: Text("Delete a note"),
+                                              content: SingleChildScrollView(
+                                                child: Text(
+                                                  "Are you sure you want to delete this note?",
+                                                ),
+                                              ),
+                                              actions: [
+                                                ElevatedButton(
+                                                  onPressed: () => {
+                                                    Navigator.pop(context),
+                                                  },
+                                                  child: Text("Cancel"),
+                                                ),
+
+                                                ElevatedButton(
+                                                  onPressed: () => {
+                                                    currentNote.delete(),
+                                                    Navigator.pop(context),
+                                                  },
+                                                  child: Text("Delete"),
+                                                ),
+                                              ],
+                                            );
+                                          }),
+                                        );
+                                      } else {}
+                                    },
+                                    itemBuilder: (context) => [
+                                      PopupMenuItem(
+                                        value: "delete",
+                                        child: Text("Delete"),
+                                      ),
+                                      PopupMenuItem(
+                                        value: "update",
+                                        child: Text("Update"),
+                                      ),
+                                    ],
+                                  ),
+                                ],
                               ),
+
                               Text(
                                 currentNote.Content,
                                 style: TextStyle(
