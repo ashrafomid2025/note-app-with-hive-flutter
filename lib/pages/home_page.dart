@@ -62,13 +62,13 @@ class _HomePageState extends State<HomePage> {
                 );
               },
             ),
-            SizedBox(height: 8),
+            SizedBox(height: 10),
             ListTile(
               title: Text(l10n.drawerManage),
               leading: Icon(Icons.manage_accounts_outlined),
               onTap: () {},
             ),
-            SizedBox(height: 8),
+            SizedBox(height: 10),
 
             PopupMenuButton(
               onSelected: (value) {
@@ -139,7 +139,7 @@ class _HomePageState extends State<HomePage> {
                 );
               },
             ),
-            SizedBox(height: 8),
+            SizedBox(height: 10),
           ],
         ),
       ),
